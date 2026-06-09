@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Knatware Railway</title>
+<style>
+  @page { size: A4; margin: 0; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{font-family:'Trebuchet MS','Segoe UI',sans-serif;color:#1d2b3a;line-height:1.6;}
+
+  .page{
+    width:210mm;min-height:297mm;padding:22mm 20mm;page-break-after:always;
+    position:relative;background:#fbfcff;overflow:hidden;
+  }
+  .page:last-child{page-break-after:auto;}
+
+  /* ---------- COVER ---------- */
+  .cover{
+    background:linear-gradient(160deg,#0f2747 0%,#1c4a7e 55%,#2e6fb0 100%);
+    color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;padding:0 24mm;
+  }
+  .cover h1{font-size:54px;font-weight:900;letter-spacing:-1px;line-height:1.05;margin-bottom:6px;text-shadow:0 3px 12px rgba(0,0,0,.3);}
+  .cover .sub{font-size:20px;color:#bcd8f5;margin-bottom:40px;font-style:italic;}
+  .cover .author{font-size:16px;color:#e8f2fc;margin-top:38px;letter-spacing:1px;}
+  .cover .by{font-size:12px;color:#9fc2e3;letter-spacing:3px;text-transform:uppercase;}
+  .cover .tag{font-size:13px;color:#bcd8f5;margin-top:8px;}
+
+  /* ---------- CHAPTERS ---------- */
+  .chnum{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#2e6fb0;font-weight:bold;}
+  h2{font-size:30px;color:#0f2747;margin:4px 0 14px;font-weight:900;line-height:1.1;}
+  p{font-size:15.5px;margin-bottom:12px;}
+  .big{font-size:17px;}
+  .lead{font-size:16.5px;color:#1c4a7e;font-weight:bold;}
+  .quote{
+    background:#eef5fc;border-left:5px solid #2e6fb0;padding:12px 16px;
+    border-radius:0 8px 8px 0;font-style:italic;color:#15324f;margin:14px 0;font-size:15px;
+  }
+  .keyword{background:#fff3cd;padding:1px 6px;border-radius:4px;font-weight:bold;color:#7a5c00;}
+  .term{color:#2e6fb0;font-weight:bold;}
+  .diagram{text-align:center;margin:18px 0;}
+  .caption{font-size:12.5px;color:#5b6b7d;font-style:italic;margin-top:6px;}
+  .footer{position:absolute;bottom:12mm;left:0;right:0;text-align:center;font-size:11px;color:#9aa9ba;}
+  .lesson{background:#e7f6ec;border:1.5px solid #57b87a;border-radius:10px;padding:14px 18px;margin-top:16px;}
+  .lesson b{color:#1f7a44;}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="page cover">
+  <svg width="260" height="150" viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg">
+    <!-- simple friendly train -->
+    <rect x="20" y="120" width="220" height="6" rx="3" fill="#9fc2e3"/>
+    <g>
+      <rect x="40" y="55" width="70" height="60" rx="8" fill="#ffd24d" stroke="#fff" stroke-width="2"/>
+      <rect x="52" y="66" width="20" height="20" rx="3" fill="#0f2747"/>
+      <rect x="80" y="66" width="20" height="20" rx="3" fill="#0f2747"/>
+      <rect x="105" y="40" width="48" height="75" rx="8" fill="#e8553d" stroke="#fff" stroke-width="2"/>
+      <rect x="116" y="20" width="20" height="24" rx="4" fill="#e8553d" stroke="#fff" stroke-width="2"/>
+      <circle cx="126" cy="18" r="9" fill="#bcd8f5" opacity="0.8"/>
+      <circle cx="140" cy="12" r="6" fill="#bcd8f5" opacity="0.6"/>
+      <rect x="160" y="60" width="60" height="55" rx="8" fill="#57b87a" stroke="#fff" stroke-width="2"/>
+      <rect x="170" y="72" width="40" height="22" rx="3" fill="#0f2747"/>
+      <circle cx="60" cy="120" r="11" fill="#1d2b3a" stroke="#fff" stroke-width="2"/>
+      <circle cx="95" cy="120" r="11" fill="#1d2b3a" stroke="#fff" stroke-width="2"/>
+      <circle cx="130" cy="120" r="11" fill="#1d2b3a" stroke="#fff" stroke-width="2"/>
+      <circle cx="185" cy="120" r="11" fill="#1d2b3a" stroke="#fff" stroke-width="2"/>
+      <circle cx="205" cy="120" r="11" fill="#1d2b3a" stroke="#fff" stroke-width="2"/>
+    </g>
+  </svg>
+  <h1>The Knatware<br>Railway</h1>
+  <div class="sub">A Young Person's Guide to Blockchain<br><span style="font-size:15px;">— told as a story about a magic train</span></div>
+  <div style="font-size:40px;margin:10px 0;">🚂✨</div>
+  <div class="by">Written by</div>
+  <div class="author">KAYODE OKOSI</div>
+  <div class="tag">An illustrated guide to flash loans &amp; DeFi — for curious minds</div>
+</div>
+
+<!-- ============ HOW TO READ / INTRO ============ -->
+<div class="page">
+  <div class="chnum">Before We Begin</div>
+  <h2>A Note for You</h2>
+  <p class="big">This is a true story about a very clever machine. We're going to tell it as a train story.</p>
+  <p>In real life, the "Knatware Railway" is a computer program. It buys and sells things on the internet using a special kind of loan. That might sound hard. It isn't — not when you picture it as a train, a few market stalls, and one very careful stationmaster.</p>
+  <p>Every character in this book is really a part of that machine. By the last page, you'll understand how the whole thing works. And you'll learn the best lesson of all — which isn't about money at all.</p>
+  <div class="quote">Say hello to our friends:<br>
+  🐭 <b>Uba</b> — a trader with a sharp eye, but no money.<br>
+  🎩 <b>Mr. Oyero</b> — the careful stationmaster who checks the sums.<br>
+  🚂 <b>The Conductor</b> — who lends the coins, with one big rule.</div>
+  <div class="lesson"><b>How to read this book:</b> Look at each picture first. Then read the story. The words in <span class="keyword">yellow</span> are the real grown-up words for each idea — so you're secretly learning the real thing the whole time!</div>
+  <div class="footer">The Knatware Railway · by Kayode Okosi</div>
+</div>
+
+<!-- ============ CH 1: THE WORLD ============ -->
+<div class="page">
+  <div class="chnum">Chapter One</div>
+  <h2>Thirteen Towns, Two Stalls</h2>
+  <p>Picture a country with <b>thirteen towns</b>. Each town has its own <b>train station</b>. (In real life, these towns are called <span class="keyword">blockchains</span>.)</p>
+  <p>In every town there are <b>two market stalls</b>. Both stalls sell the very same thing — let's say <b>golden apples</b>. (The real name for these stalls is <span class="keyword">exchanges</span>, or <span class="keyword">DEXes</span>.)</p>
+  <p class="lead">Now here's the fun part. Sometimes the two stalls don't agree on the price!</p>
+  <div class="diagram">
+    <svg width="440" height="190" viewBox="0 0 440 190" xmlns="http://www.w3.org/2000/svg">
+      <rect x="30" y="60" width="150" height="90" rx="8" fill="#fff" stroke="#2e6fb0" stroke-width="2.5"/>
+      <path d="M20 60 L105 30 L190 60 Z" fill="#e8553d"/>
+      <text x="105" y="95" font-size="15" font-weight="bold" text-anchor="middle" fill="#0f2747">First Stall</text>
+      <text x="105" y="125" font-size="22" font-weight="bold" text-anchor="middle" fill="#1f7a44">🍎 = 10</text>
+      <rect x="260" y="60" width="150" height="90" rx="8" fill="#fff" stroke="#2e6fb0" stroke-width="2.5"/>
+      <path d="M250 60 L335 30 L420 60 Z" fill="#57b87a"/>
+      <text x="335" y="95" font-size="15" font-weight="bold" text-anchor="middle" fill="#0f2747">Second Stall</text>
+      <text x="335" y="125" font-size="22" font-weight="bold" text-anchor="middle" fill="#e8553d">🍎 = 12</text>
+      <line x1="185" y1="105" x2="255" y2="105" stroke="#7a5c00" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="220" y="175" font-size="13" font-weight="bold" text-anchor="middle" fill="#7a5c00">a 2-coin gap!</text>
+    </svg>
+    <div class="caption">The same apple. Two different prices. That gap has a name: the SPREAD.</div>
+  </div>
+  <p>One stall sells an apple for 10 coins. The other will pay 12 coins for it! That little gap between the two prices is called the <span class="keyword">spread</span>.</p>
+  <p>And that gap is the <i>whole reason</i> our railway exists. Because if you could buy an apple for 10 coins and sell it for 12, you'd keep 2 coins. Easy money... if only you had some coins to start with.</p>
+  <div class="footer">The Knatware Railway · by Kayode Okosi</div>
+</div>
+
+<!-- ============ CH 2: UBA ============ -->
+<div class="page">
+  <div class="chnum">Chapter Two</div>
+  <h2>Uba Has Empty Pockets</h2>
+  <p>Our hero is <b>Uba</b>. Uba is clever and spots the 2-coin gap right away:</p>
+  <div class="quote">"If I buy apples for 10 coins and sell them for 12, I keep 2 coins each time. If I sell a hundred apples, that's 200 coins!"</div>
+  <p class="lead">But there's one problem. Uba's pockets are completely empty. 😟</p>
+  <p>No coins means no apples to buy. A hundred apples would cost a thousand coins — and Uba has none at all. The clever plan is stuck before it even starts.</p>
+  <div class="diagram">
+    <svg width="320" height="170" viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="160" cy="70" r="42" fill="#ffd24d" stroke="#0f2747" stroke-width="2"/>
+      <circle cx="145" cy="62" r="6" fill="#0f2747"/>
+      <circle cx="175" cy="62" r="6" fill="#0f2747"/>
+      <path d="M142 88 Q160 78 178 88" stroke="#0f2747" stroke-width="2.5" fill="none"/>
+      <circle cx="120" cy="40" r="16" fill="#ffd24d" stroke="#0f2747" stroke-width="2"/>
+      <circle cx="200" cy="40" r="16" fill="#ffd24d" stroke="#0f2747" stroke-width="2"/>
+      <text x="160" y="140" font-size="14" text-anchor="middle" fill="#8a3b2e" font-weight="bold">no coins at all...</text>
+      <text x="240" y="60" font-size="30">💭</text>
+    </svg>
+    <div class="caption">Uba has a great idea — but not a single coin to start.</div>
+  </div>
+  <p>How can someone with <i>no</i> money buy and sell to make a profit? Normally, they can't. But the Knatware Railway is not a normal place. It has a magic train called the Flash Express!</p>
+  <div class="footer">The Knatware Railway · by Kayode Okosi</div>
+</div>
+
+<!-- ============ CH 3: FLASH EXPRESS ============ -->
+<div class="page">
+  <div class="chnum">Chapter Three</div>
+  <h2>The Magic Train and Its Big Rule</h2>
+  <p>At each station waits a magic train — the <b>Flash Express</b>. It is driven by <b>the Conductor</b>. The Conductor will lend Uba a <i>huge</i> sack of coins for one trip. (Grown-ups call this borrowing a <span class="keyword">flash loan</span>.)</p>
+  <p>But the Conductor has one big rule:</p>
+  <div class="quote">"You may borrow my whole sack of coins. But you must give it all back — plus one extra coin to say thank you — before the train finishes its trip. If the sack is not full again by the end, my magic turns back time. The whole trip un-happens, like you never got on!"</div>
+  <div class="diagram">
+    <svg width="460" height="200" viewBox="0 0 460 200" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="230" cy="110" rx="190" ry="70" fill="none" stroke="#9fc2e3" stroke-width="4" stroke-dasharray="2 8"/>
+      <rect x="195" y="20" width="70" height="34" rx="6" fill="#0f2747"/>
+      <text x="230" y="42" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">STATION</text>
+      <g>
+        <rect x="60" y="95" width="46" height="30" rx="6" fill="#e8553d" stroke="#fff" stroke-width="2"/>
+        <circle cx="72" cy="128" r="7" fill="#1d2b3a"/>
+        <circle cx="94" cy="128" r="7" fill="#1d2b3a"/>
+      </g>
+      <text x="40" y="150" font-size="26">💰</text>
+      <text x="230" y="120" font-size="13" text-anchor="middle" fill="#1f7a44" font-weight="bold">one trip around</text>
+      <text x="230" y="140" font-size="12" text-anchor="middle" fill="#5b6b7d">borrow → buy → sell → pay back → keep the rest</text>
+      <text x="370" y="175" font-size="12" text-anchor="middle" fill="#8a3b2e" font-weight="bold">can't pay back?</text>
+      <text x="370" y="192" font-size="12" text-anchor="middle" fill="#8a3b2e">↺ time turns back!</text>
+    </svg>
+    <div class="caption">It all has to happen in ONE trip. Pay it back, or it never happened.</div>
+  </div>
+  <p>This is the clever bit: Uba can <b>never</b> lose the Conductor's coins. Either the trip works perfectly — borrow, buy, sell, pay back — or the magic turns back time and nothing happened at all.</p>
+  <p>That "turn back time if you can't pay" rule is written in special computer code. Grown-ups call it a <span class="keyword">smart contract</span>. It's like a promise the train can't break.</p>
+  <div class="footer">The Knatware Railway · by Kayode Okosi</div>
+</div>
+
+<!-- ============ CH 4: MR OYERO ============ -->
+<div class="page">
+  <div class="chnum">Chapter Four</div>
+  <h2>Mr. Oyero Checks the Sums</h2>
+  <p>Now meet the most important person on the railway: <b>Mr. Oyero</b>, the <b>Stationmaster</b>. (In real life, he is the part of the machine called the <span class="keyword">executor</span>.) His job is to decide if a trip is really worth taking.</p>
+  <p>Uba never just jumps on the train when a gap looks good. Mr. Oyero stops her at the gate, every single time, and checks the sums:</p>
+  <div class="quote">"Wait, Uba. Let me check first. The Conductor wants his thank-you coin. Both stalls take a little bit. The apples get a few bumps on the way — we call that <b>slippage</b>. And the train needs coal to run — that's the <b>gas</b>. Add it all up. If the gap is not bigger than all of that, you would lose coins. So I won't open the gate."</div>
+  <div class="diagram">
+    <svg width="430" height="180" viewBox="0 0 430 180" xmlns="http://www.w3.org/2000/svg">
+      <line x1="215" y1="20" x2="215" y2="60" stroke="#0f2747" stroke-width="3"/>
+      <line x1="120" y1="60" x2="310" y2="60" stroke="#0f2747" stroke-width="3"/>
+      <polygon points="205,150 225,150 215,60" fill="#0f2747"/>
+      <ellipse cx="120" cy="95" rx="55" ry="12" fill="#f8d7da" stroke="#8a3b2e" stroke-width="2"/>
+      <line x1="90" y1="62" x2="120" y2="90" stroke="#0f2747" stroke-width="1.5"/>
+      <line x1="150" y1="62" x2="120" y2="90" stroke="#0f2747" stroke-width="1.5"/>
+      <text x="120" y="86" font-size="11" text-anchor="middle" font-weight="bold" fill="#8a3b2e">COSTS</text>
+      <text x="120" y="120" font-size="10" text-anchor="middle" fill="#5b6b7d">fee + bumps + coal</text>
+      <ellipse cx="310" cy="80" rx="55" ry="12" fill="#d4edda" stroke="#1f7a44" stroke-width="2"/>
+      <line x1="280" y1="62" x2="310" y2="75" stroke="#0f2747" stroke-width="1.5"/>
+      <line x1="340" y1="62" x2="310" y2="75" stroke="#0f2747" stroke-width="1.5"/>
+      <text x="310" y="72" font-size="11" text-anchor="middle" font-weight="bold" fill="#1f7a44">THE GAP</text>
+      <text x="215" y="172" font-size="12.5" text-anchor="middle" fill="#0f2747" font-weight="bold">The gap must win — or no trip!</text>
+    </svg>
+    <div class="caption">Mr. Oyero weighs the gap against all the costs, every single time.</div>
+  </div>
+  <p>This careful check is called the <span class="keyword">break-even gate</span>. Mr. Oyero is the cleverest person on the railway. He always looks at the newest prices (a <span class="keyword">re-quote</span>), because a gap that looked good a minute ago might already be gone.</p>
+  <div class="footer">The Knatware Railway · by Kayode Okosi</div>
+</div>
+
+<!-- ============ CH 5: THE TRIP ============ -->
+<div class="page">
+  <div class="chnum">Chapter Five</div>
+  <h2>The Trip, All in One Go</h2>
+  <p>When Mr. Oyero <i>does</i> open the gate, the whole trip happens super fast — all in one go around the track:</p>
+  <div class="diagram">
+    <svg width="460" height="210" viewBox="0 0 460 210" xmlns="http://www.w3.org/2000/svg">
+      <g font-size="12" font-weight="bold" text-anchor="middle">
+        <circle cx="60" cy="50" r="26" fill="#ffd24d" stroke="#0f2747" stroke-width="2"/>
+        <text x="60" y="46" fill="#0f2747">1</text><text x="60" y="60" fill="#0f2747" font-size="9">borrow</text>
+        <circle cx="175" cy="50" r="26" fill="#e8553d" stroke="#0f2747" stroke-width="2"/>
+        <text x="175" y="46" fill="#fff">2</text><text x="175" y="60" fill="#fff" font-size="8">buy low</text>
+        <circle cx="290" cy="50" r="26" fill="#57b87a" stroke="#0f2747" stroke-width="2"/>
+        <text x="290" y="46" fill="#fff">3</text><text x="290" y="60" fill="#fff" font-size="8">sell high</text>
+        <circle cx="400" cy="50" r="26" fill="#2e6fb0" stroke="#0f2747" stroke-width="2"/>
+        <text x="400" y="46" fill="#fff">4</text><text x="400" y="61" fill="#fff" font-size="8">pay back</text>
+      </g>
+      <g stroke="#9aa9ba" stroke-width="2" fill="none" marker-end="url(#a)">
+        <line x1="88" y1="50" x2="146" y2="50"/>
+        <line x1="203" y1="50" x2="261" y2="50"/>
+        <line x1="318" y1="50" x2="372" y2="50"/>
+      </g>
+      <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#9aa9ba"/></marker></defs>
+      <rect x="40" y="110" width="380" height="80" rx="10" fill="#fff3cd" stroke="#7a5c00" stroke-width="1.5"/>
+      <text x="230" y="138" font-size="13" font-weight="bold" text-anchor="middle" fill="#7a5c00">Each step has a safety rule:</text>
+      <text x="230" y="160" font-size="13" text-anchor="middle" fill="#7a5c00">"Don't take fewer apples (or coins) than THIS!"</text>
+      <text x="230" y="180" font-size="11.5" text-anchor="middle" fill="#5b6b7d">So no sneaky person can swap a good sack for a bad one.</text>
+    </svg>
+    <div class="caption">Borrow, buy, sell, pay back — one go, with a safety lock on each step.</div>
+  </div>
+  <p>First Uba <b>borrows</b> the sack. Then she <b>buys</b> apples at the cheap stall, and <b>sells</b> them at the dearer stall. Then she <b>fills the sack back up</b>, adds the thank-you coin, and keeps the rest! (The buying and selling are called the <span class="keyword">two legs</span> of the trade.)</p>
+  <p class="lead">And if the sack can't be filled? The Conductor's magic turns back time. The whole trip un-happens. Uba loses nothing. Ever.</p>
+  <div class="footer">The Knatware Railway · by Kayode Okosi</div>
+</div>
+
+<!-- ============ CH 6: BANDITS / TUNNEL ============ -->
+<div class="page">
+  <div class="chnum">Chapter Six</div>
+  <h2>Sneaky Bandits and the Secret Tunnel</h2>
+  <p>But there is danger on the railway. At some stations, <b>sneaky bandits</b> hide and watch. When they see a good trip coming, they try to jump the queue and grab the gap first! (Grown-ups call these sneaky bandits <span class="keyword">front-running bots</span>, and their trick is called <span class="keyword">MEV</span>.)</p>
+  <div class="diagram">
+    <svg width="440" height="170" viewBox="0 0 440 170" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="40" width="180" height="100" rx="8" fill="#f8d7da" stroke="#8a3b2e" stroke-width="2"/>
+      <text x="110" y="32" font-size="12" text-anchor="middle" font-weight="bold" fill="#8a3b2e">Open Platform</text>
+      <text x="110" y="95" font-size="34" text-anchor="middle">🦹</text>
+      <text x="110" y="125" font-size="11" text-anchor="middle" fill="#8a3b2e">bandits watch and grab</text>
+      <rect x="240" y="40" width="180" height="100" rx="8" fill="#d4edda" stroke="#1f7a44" stroke-width="2"/>
+      <text x="330" y="32" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f7a44">Secret Tunnel</text>
+      <path d="M285 130 Q330 70 375 130" fill="#0f2747"/>
+      <text x="330" y="120" font-size="22" text-anchor="middle">🚂</text>
+      <text x="330" y="148" font-size="11" text-anchor="middle" fill="#1f7a44">hidden from bandits</text>
+    </svg>
+    <div class="caption">Where there's a tunnel, Uba rides hidden. Where there isn't, her safety rules still keep her safe.</div>
+  </div>
+  <p>So at stations that have one, Mr. Oyero sends Uba through a <b>secret tunnel</b>. The bandits can't even see her go! (The real name for this tunnel is a <span class="keyword">private relay</span>.)</p>
+  <p>And if a station has no tunnel? Uba can still go the normal way — and she's <i>still</i> safe, because she always carries her safety rules from Chapter Five. The bandits can't trick her into a bad deal.</p>
+  <div class="footer">The Knatware Railway · by Kayode Okosi</div>
+</div>
+
+<!-- ============ CH 7: QUARTERMASTER + SIGNALMAN ============ -->
+<div class="page">
+  <div class="chnum">Chapter Seven</div>
+  <h2>The Careful Helper and the Backup</h2>
+  <p>Watching over everything is a careful helper called the <b>Quartermaster</b>. (His real job name is the <span class="keyword">risk tuner</span>.) He checks if the train tracks are safe today:</p>
+  <div class="quote">"Hmm, the tracks to this town keep wobbling today. To be safe, I'll make every sack of coins smaller until things calm down." <br>...and later... <br>"The tracks are smooth again. I'll let the sacks grow back to normal."</div>
+  <p>When things get risky, he makes the sacks smaller so there's less to lose. When things are calm again, he lets them grow. He does this all by himself!</p>
+  <div class="diagram">
+    <svg width="440" height="150" viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg">
+      <rect x="30" y="40" width="150" height="70" rx="8" fill="#fff" stroke="#2e6fb0" stroke-width="2"/>
+      <text x="105" y="68" font-size="13" text-anchor="middle" font-weight="bold" fill="#0f2747">Main Helper</text>
+      <text x="105" y="90" font-size="22" text-anchor="middle">📡</text>
+      <text x="210" y="80" font-size="22" text-anchor="middle">→</text>
+      <text x="210" y="100" font-size="9" text-anchor="middle" fill="#8a3b2e">if it's tired...</text>
+      <rect x="250" y="40" width="160" height="70" rx="8" fill="#d4edda" stroke="#1f7a44" stroke-width="2"/>
+      <text x="330" y="68" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f7a44">Backup Helper</text>
+      <text x="330" y="90" font-size="22" text-anchor="middle">📡</text>
+    </svg>
+    <div class="caption">If the main helper gets tired, a backup jumps in right away. The trains never run blind.</div>
+  </div>
+  <p>Each town also has a <b>backup helper</b> who sends the signals that tell the trains it's safe to go. (This backup is called the <span class="keyword">backup RPC</span>.) If the main helper gets tired, the backup jumps in straight away, so the trains never stop and never run blind.</p>
+  <div class="footer">The Knatware Railway · by Kayode Okosi</div>
+</div>
+
+<!-- ============ CH 8: APPRAISERS ============ -->
+<div class="page">
+  <div class="chnum">Chapter Eight</div>
+  <h2>The Checkers Who Spot Tricks</h2>
+  <p>Now for the wisest part of the railway. Sometimes a stall in a faraway town puts up a sign with an <i>amazing</i> price — "Apples almost FREE here!" A greedy trader would run straight for that train.</p>
+  <p>But the railway has special <b>checkers</b> who look first and tell the truth. (Their real job is called <span class="keyword">thin-pool checking</span>.)</p>
+  <div class="quote">"Wait, Uba! That stall only has two apples in the whole shop. The amazing price is a trick. The moment you try to buy lots, the price shoots way up. Don't go!"</div>
+  <div class="diagram">
+    <svg width="430" height="160" viewBox="0 0 430 160" xmlns="http://www.w3.org/2000/svg">
+      <rect x="40" y="35" width="160" height="80" rx="8" fill="#fff3cd" stroke="#e8553d" stroke-width="2.5"/>
+      <text x="120" y="65" font-size="15" text-anchor="middle" font-weight="bold" fill="#e8553d">🍎 ALMOST</text>
+      <text x="120" y="85" font-size="13" text-anchor="middle" font-weight="bold" fill="#e8553d">FREE!!</text>
+      <text x="120" y="105" font-size="10" text-anchor="middle" fill="#8a3b2e">(but the stall is nearly empty)</text>
+      <text x="250" y="80" font-size="22" text-anchor="middle">🔍</text>
+      <g transform="rotate(-12 350 75)">
+        <rect x="290" y="55" width="120" height="42" rx="6" fill="none" stroke="#8a3b2e" stroke-width="3"/>
+        <text x="350" y="82" font-size="14" text-anchor="middle" font-weight="bold" fill="#8a3b2e">A TRICK!</text>
+      </g>
+      <text x="215" y="140" font-size="12.5" text-anchor="middle" fill="#0f2747" font-weight="bold">If a deal looks too good to be true... it usually is.</text>
+    </svg>
+    <div class="caption">The checkers spot fake bargains in empty stalls and say "no thank you."</div>
+  </div>
+  <p>The railway is smart enough to walk away from fake deals. It learned this the hard way — once it was nearly tricked by a stall claiming an apple worth a <i>billion</i> coins! Now the rule is simple: <b>if a price looks too good to be true, or the stall is empty, don't trust it.</b></p>
+  <div class="footer">The Knatware Railway · by Kayode Okosi</div>
+</div>
+
+<!-- ============ CH 9: DISPATCHER + MAP + LEVERS ============ -->
+<div class="page">
+  <div class="chnum">Chapter Nine</div>
+  <h2>The Big Control Room</h2>
+  <p>Who keeps all thirteen towns working together? The <b>Dispatcher</b>! (His real name is <span class="keyword">n8n</span>.) He watches everything and tells each Stationmaster when to get ready.</p>
+  <p>And on the wall is a <b>big glowing map</b> — the <span class="keyword">dashboard</span>. It shows all thirteen towns at once: which trains are running, where the price gaps are, and any warnings from the checkers. One look tells you everything.</p>
+  <div class="diagram">
+    <svg width="440" height="150" viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="20" width="400" height="115" rx="10" fill="#0f2747"/>
+      <text x="220" y="42" font-size="13" text-anchor="middle" fill="#bcd8f5" font-weight="bold">THE BIG MAP — 13 towns</text>
+      <g>
+        <circle cx="70" cy="70" r="9" fill="#57b87a"/><circle cx="120" cy="70" r="9" fill="#57b87a"/>
+        <circle cx="170" cy="70" r="9" fill="#57b87a"/><circle cx="220" cy="70" r="9" fill="#57b87a"/>
+        <circle cx="270" cy="70" r="9" fill="#57b87a"/><circle cx="320" cy="70" r="9" fill="#57b87a"/>
+        <circle cx="370" cy="70" r="9" fill="#57b87a"/>
+        <circle cx="95" cy="100" r="9" fill="#57b87a"/><circle cx="145" cy="100" r="9" fill="#57b87a"/>
+        <circle cx="195" cy="100" r="9" fill="#57b87a"/><circle cx="245" cy="100" r="9" fill="#57b87a"/>
+        <circle cx="295" cy="100" r="9" fill="#57b87a"/><circle cx="345" cy="100" r="9" fill="#57b87a"/>
+      </g>
+      <text x="220" y="128" font-size="10" text-anchor="middle" fill="#9fc2e3">all lights green — every town is awake!</text>
+    </svg>
+    <div class="caption">One look at the map shows every town, every gap, and every warning.</div>
+  </div>
+  <p>And in the control room are two very important <b>safety switches</b> that the owner put there:</p>
+  <p>🔒 <b>The Size Lock:</b> there's a top limit on how big a sack of coins can ever be. No one can make it bigger — not even by accident. This keeps everyone safe.</p>
+  <p>🗝️ <b>The Magic Key:</b> the trains are allowed to <i>practise</i> the whole trip — borrow, check, decide — but no real coins move until the owner turns this key. Until then, every trip is just pretend practice.</p>
+  <div class="footer">The Knatware Railway · by Kayode Okosi</div>
+</div>
+
+<!-- ============ CH 10: THE TWIST / LESSON ============ -->
+<div class="page">
+  <div class="chnum">Chapter Ten · The Ending</div>
+  <h2>The Best Lesson of All</h2>
+  <p class="big">Here is the last part of the story — and the most important part.</p>
+  <p>After all this amazing stuff was built — the trains, the tunnels, the checkers, and careful Mr. Oyero — something surprising happened.</p>
+  <p>Mr. Oyero stood at the gate, checked his sums, looked at the prices day after day... and most of the time he said:</p>
+  <div class="quote">"Not today, Uba. The gap is too small. We would lose coins if we went. It's better to wait at home than to ride and lose."</div>
+  <div class="diagram">
+    <svg width="380" height="140" viewBox="0 0 380 140" xmlns="http://www.w3.org/2000/svg">
+      <rect x="60" y="30" width="260" height="80" rx="8" fill="#eef5fc" stroke="#2e6fb0" stroke-width="2"/>
+      <line x1="120" y1="30" x2="120" y2="110" stroke="#2e6fb0" stroke-width="3"/>
+      <line x1="190" y1="30" x2="190" y2="110" stroke="#2e6fb0" stroke-width="3"/>
+      <line x1="260" y1="30" x2="260" y2="110" stroke="#2e6fb0" stroke-width="3"/>
+      <text x="190" y="75" font-size="34" text-anchor="middle">🎩</text>
+      <text x="190" y="128" font-size="12.5" text-anchor="middle" fill="#0f2747" font-weight="bold">The wise gate stays shut.</text>
+    </svg>
+  </div>
+  <p>Why did he say no so often? Because the prices in the towns turned out to be <b>fair</b>. The gaps were just too small. After paying the Conductor, the stalls, the bumps, and the coal, there were no coins left over.</p>
+  <p class="lead">And that's where the best lesson hides:</p>
+  <div class="lesson">
+    <b>A railway that knows when NOT to send a train is wiser than one that sends trains for no reason.</b><br><br>
+    Building something clever is only half the job. The other half — the harder, braver half — is being honest about whether it really works, and patient enough to wait when it doesn't. Knowing when to say "not today" is its own kind of being smart.
+  </div>
+  <div class="footer">The Knatware Railway · by Kayode Okosi</div>
+</div>
+
+<!-- ============ GLOSSARY ============ -->
+<div class="page">
+  <div class="chnum">For Curious Readers</div>
+  <h2>The Secret Decoder</h2>
+  <p>Every friend in the story was really a part of a computer machine! Here's what each one really means:</p>
+  <table style="width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px;">
+    <tr style="background:#0f2747;color:#fff;"><th style="padding:8px;text-align:left;">In the Story</th><th style="padding:8px;text-align:left;">In Real Life</th></tr>
+    <tr style="background:#eef5fc;"><td style="padding:7px;"><b>Uba</b> the merchant</td><td style="padding:7px;">The trade the system wants to make</td></tr>
+    <tr><td style="padding:7px;"><b>Mr. Oyero</b>, Stationmaster</td><td style="padding:7px;">The <b>executor</b> — decides if a trade is worth it</td></tr>
+    <tr style="background:#eef5fc;"><td style="padding:7px;">The Conductor &amp; sack of coins</td><td style="padding:7px;">The <b>flash loan</b> (Aave lending pool)</td></tr>
+    <tr><td style="padding:7px;">The iron rewind rule</td><td style="padding:7px;">The <b>smart contract</b> (revert if unprofitable)</td></tr>
+    <tr style="background:#eef5fc;"><td style="padding:7px;">Two market stalls</td><td style="padding:7px;">Two <b>DEXes</b> (Uniswap, Aerodrome)</td></tr>
+    <tr><td style="padding:7px;">The price gap</td><td style="padding:7px;">The <b>spread</b></td></tr>
+    <tr style="background:#eef5fc;"><td style="padding:7px;">Mr. Oyero's maths</td><td style="padding:7px;">The <b>break-even gate</b></td></tr>
+    <tr><td style="padding:7px;">Bruising of apples</td><td style="padding:7px;"><b>Slippage</b></td></tr>
+    <tr style="background:#eef5fc;"><td style="padding:7px;">Coal for the train</td><td style="padding:7px;"><b>Gas</b> fees</td></tr>
+    <tr><td style="padding:7px;">Bandits on the platform</td><td style="padding:7px;"><b>MEV / front-running bots</b></td></tr>
+    <tr style="background:#eef5fc;"><td style="padding:7px;">The secret tunnel</td><td style="padding:7px;"><b>Private transaction relay</b> (Flashbots)</td></tr>
+    <tr><td style="padding:7px;">The Quartermaster</td><td style="padding:7px;">The <b>dynamic risk tuner</b></td></tr>
+    <tr style="background:#eef5fc;"><td style="padding:7px;">Spare Signalman</td><td style="padding:7px;"><b>Backup RPC</b> failover</td></tr>
+    <tr><td style="padding:7px;">Honest appraisers</td><td style="padding:7px;"><b>Thin-liquidity detection</b></td></tr>
+    <tr style="background:#eef5fc;"><td style="padding:7px;">The Dispatcher</td><td style="padding:7px;"><b>n8n</b> workflow orchestrator</td></tr>
+    <tr><td style="padding:7px;">The great map</td><td style="padding:7px;">The <b>dashboard</b></td></tr>
+    <tr style="background:#eef5fc;"><td style="padding:7px;">Weight limit &amp; master key</td><td style="padding:7px;"><b>Max-loan cap</b> &amp; <b>live-trade switch</b></td></tr>
+  </table>
+  <div class="lesson" style="margin-top:20px;"><b>Now you know the secret!</b> A scary-sounding "flash loan trading robot" is really just Uba, kind Mr. Oyero, a magic train, and one very wise choice — to stay home when the trip isn't worth it. 🚂</div>
+  <div class="footer">The Knatware Railway · by Kayode Okosi · The End</div>
+</div>
+
+</body>
+</html>
